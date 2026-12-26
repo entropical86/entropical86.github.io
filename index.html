@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Entropical</title>
+<meta name="claude:search" content="Landing page for the techno artist Entropical and the track Screaming in the Void: comic-style artwork whose hair dissolves into glowing moving dots, a SoundCloud player, a video reel, and links to the desktop app Underlay Notes and the text game Lakes of Legends.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Screaming in the Void by Entropical. Peak time melodic techno at 136 BPM. Play it here, follow on SoundCloud.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://entropical86.github.io/">
+<meta property="og:title" content="Entropical: Screaming in the Void">
+<meta property="og:description" content="Peak time melodic techno at 136 BPM. Some screams never reach anyone. This one comes with bass.">
+<meta property="og:image" content="https://entropical86.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="name" href="#top">Entropical</a>
+  <nav aria-label="On this page"><a href="#reel">Reel</a><a href="#me">About</a><a href="#more">More</a></nav>
+</header>
+
+<main id="top">
+<section id="hero">
+  <img id="face" src="scream.webp" alt="Artwork: a woman in profile, eyes closed and mouth open, with hair in every colour streaming into the dark" width="1080" height="1920">
+  <canvas id="void" aria-hidden="true"></canvas>
+  <div class="words">
+    <h1>Screaming in the Void</h1>
+    <p>Peak time melodic techno by Entropical. A banger with no mercy, bound to get your body moving.</p>
+    <div class="go">
+      <a class="big" id="play" href="https://soundcloud.com/magnusluminis/screaming-in-the-void">Play the track</a>
+      <a class="big line" href="https://soundcloud.com/magnusluminis">Follow on SoundCloud</a>
+    </div>
+  </div>
+</section>
+
+<section id="reel">
+  <video id="clip" src="reel.mp4" poster="reel.jpg" width="720" height="1280" controls playsinline preload="none" aria-label="Reel for Screaming in the Void"></video>
+  <div>
+    <h2>Some screams never reach anyone. This one comes with bass.</h2>
+    <p>Three minutes of tension at 136 BPM, building to a heavy final drop before it all fades to black.</p>
+    <p>Written and produced by Entropical. Release date to be announced. Follow to hear it first.</p>
+    <ul>
+      <li><a href="https://soundcloud.com/magnusluminis">SoundCloud</a></li>
+      <li><a href="https://www.instagram.com/nickyvanoostveldt/">Instagram</a></li>
+      <li><a href="https://www.facebook.com/nicky.vanoostveldt/">Facebook</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="me">
+  <h2>I'm Nicky Van Oostveldt</h2>
+  <div>
+    <p>I'm a creator from Leuven, Belgium, passionate about life, nature and basically everything. Entropical is the name on my music.</p>
+    <p>Want to book me, work together or just say hi? Send me a message on <a href="https://www.instagram.com/nickyvanoostveldt/">Instagram</a> or <a href="https://www.facebook.com/nicky.vanoostveldt/">Facebook</a>.</p>
+  </div>
+</section>
+
+<section id="more">
+  <h2>More from me</h2>
+  <div class="two">
+    <a id="notes" href="https://entropical86.github.io/underlay-notes/"><div><h3>Underlay Notes</h3><p>Free sticky notes for the Windows desktop. They stay on the wallpaper, behind your windows, with reminders and calendar sync.</p><i>Get the notes</i></div></a>
+    <a id="lakes" href="https://entropical86.github.io/lakes-of-legends/">
+      <img class="lake" src="lake.webp" alt="Lakes of Legends" width="1440" height="840" loading="lazy">
+      <div><p>A text adventure in the spirit of the 1990s MUDs. 1,001 levels, one eternal weapon and a talking dog, free in your browser.</p><i>Play the game</i></div>
+    </a>
+  </div>
+</section>
+</main>
+
+<footer><span>Entropical</span><a href="#top">Back to the top</a></footer>
+<aside id="dock" aria-label="SoundCloud player" hidden><button id="shut" aria-label="Close the player">Close</button></aside>
+<script src="page.js"></script>
+</body>
+</html>
