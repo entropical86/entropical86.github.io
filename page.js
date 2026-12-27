@@ -75,17 +75,19 @@
   /* ---------- the player ---------- */
   // Nothing loads from SoundCloud until somebody presses play. Without script the button simply opens the track there.
   const WIDGET = 'https://w.soundcloud.com';
-  const play = document.getElementById('play'), dock = document.getElementById('dock');
+  const dock = document.getElementById('dock');
   const clips = [...document.querySelectorAll('.clip')];
-  let box = null;
+  let box = null, pressed = null; // the player, and the button whose track is in it
   const tell = (method, value) => box && box.contentWindow.postMessage(JSON.stringify({ method, value }), WIDGET);
-  play.addEventListener('click', e => {
+  for (const play of document.querySelectorAll('.play')) play.addEventListener('click', e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
     for (const c of clips) c.pause();
-    if (box) { tell('play'); return; }
+    if (box && pressed === play) { tell('play'); return; }
+    if (box) { box.remove(); playing = false; }
+    pressed = play;
     box = document.createElement('iframe');
-    box.title = 'SoundCloud player: Screaming in the Void';
+    box.title = 'SoundCloud player: ' + play.dataset.track;
     box.allow = 'autoplay; encrypted-media';
     box.src = WIDGET + '/player/?url=' + encodeURIComponent(play.href) + '&color=%23c9449c&auto_play=true&hide_related=true&show_comments=false&show_teaser=false';
     dock.append(box);
@@ -95,16 +97,16 @@
   document.getElementById('shut').addEventListener('click', () => {
     box.remove(); box = null; playing = false; dock.hidden = true;
     document.body.classList.remove('docked');
-    play.focus({ preventScroll: true });
+    pressed.focus({ preventScroll: true });
   });
   // one thing sounds at a time
   for (const c of clips) c.addEventListener('play', () => { tell('pause'); for (const o of clips) if (o !== c) o.pause(); });
-  // While the track plays, the strands hit harder.
+  // While Screaming in the Void plays, the strands hit harder.
   addEventListener('message', e => {
     if (e.origin !== WIDGET || !box || e.source !== box.contentWindow) return;
     let m; try { m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
     if (m.method === 'ready') for (const value of ['play', 'pause', 'finish']) tell('addEventListener', value);
-    if (m.method === 'play') playing = true;
+    if (m.method === 'play') playing = pressed.dataset.track === 'Screaming in the Void';
     if (m.method === 'pause' || m.method === 'finish') playing = false;
   });
 
@@ -119,7 +121,7 @@
   document.getElementById('watch').addEventListener('click', () => { run.play().catch(() => {}); });
 
   // Kicks in run-reel.mp4, measured from the master: [seconds, strength]. The lyrics beside the reel jolt on each one.
-  const KICKS = [[10.466, 16], [10.901, 6], [11.336, 6], [11.773, 6], [12.206, 6], [12.645, 6], [13.08, 6], [13.515, 6], [13.953, 6], [14.389, 6], [14.826, 6], [15.263, 6], [15.699, 6], [16.134, 6], [16.571, 6], [17.008, 6], [17.443, 6], [17.88, 6], [18.317, 6], [18.751, 6], [19.189, 6], [19.626, 6], [20.06, 6], [20.498, 6], [20.932, 6], [21.366, 6], [21.805, 6], [22.239, 6], [22.679, 6], [23.112, 6], [23.548, 6], [23.986, 6], [24.422, 11], [24.859, 6], [25.293, 6], [25.729, 6], [26.167, 6], [26.599, 6], [27.036, 6], [27.475, 6], [27.909, 6], [28.343, 6], [28.775, 6], [29.219, 6]];
+  const KICKS = [[0.012, 4.5], [0.454, 4.5], [0.894, 4.5], [1.339, 4.5], [1.784, 4.5], [2.222, 4.5], [2.664, 4.5], [3.109, 4.5], [3.553, 4.5], [3.994, 4.5], [4.436, 4.5], [4.882, 4.5], [5.323, 4.5], [5.766, 4.5], [6.21, 4.5], [6.65, 4.5], [7.093, 4.5], [7.536, 4.5], [7.98, 4.5], [8.422, 4.5], [8.864, 4.5], [9.306, 4.5], [9.747, 4.5], [10.192, 4.5], [10.633, 3.0], [11.076, 3.0], [11.501, 3.0], [11.961, 3.0], [12.403, 3.0], [12.843, 3.0], [13.29, 3.0], [13.729, 3.0], [14.174, 3.0], [14.614, 3.0], [15.057, 3.0], [15.498, 3.0], [15.937, 3.0], [16.379, 3.0], [17.263, 16], [17.705, 6.0], [18.146, 6.0], [18.59, 6.0], [19.031, 6.0], [19.468, 6.0], [19.912, 6.0], [20.349, 6.0], [20.796, 6.0], [21.237, 6.0], [21.678, 6.0], [22.12, 6.0], [22.56, 6.0], [22.999, 6.0], [23.443, 6.0], [23.885, 6.0], [24.323, 6.0], [24.763, 6.0], [25.205, 6.0], [25.65, 6.0], [26.09, 6.0], [26.528, 6.0], [26.97, 6.0], [27.389, 6.0], [27.853, 6.0], [28.294, 6.0], [28.738, 6.0], [29.18, 6.0]];
   function jolt() {
     const t = run.currentTime;
     let x = 0, y = 0;
