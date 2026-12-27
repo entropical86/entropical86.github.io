@@ -1,8 +1,8 @@
-// The hair in the artwork dissolves into streams of glowing dots that move at the track's own 136 BPM.
+// Screaming in the Void: the hair in the artwork dissolves into streams of glowing dots that move at the track's own 136 BPM.
 {
   const BPM = 136;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const face = document.getElementById('face'), cv = document.getElementById('void'), g = cv.getContext('2d');
+  const face = document.getElementById('face'), cv = document.getElementById('dots'), g = cv.getContext('2d');
   // where each strand leaves the picture on the left: height in the 1920 px artwork, and its colour there
   const STRANDS = `60:bd65b9 94:70b0d6 111:65b5d0 128:66b5d3 145:6cb3d3 162:6fb4d5 179:65afd2 196:6db5ce 213:65b0cf 230:60afce 281:dfe5a5 315:e9d5a3 332:e48d84 349:e69383 366:e9927e 383:e1916e 400:ea9580 417:eb9f87 434:f1ac8f 451:e98878 468:e38c78 485:e48879 502:e28c73 519:de8c76 536:d06776 553:b53864 570:da827e 587:d9847d 604:d78079 621:cf649a 638:cf6299 655:cd659a 672:c54a9b 689:d460a7 706:d661a8 723:d860a8 740:d763ac 757:d866ab 774:d764a9 791:7ebfe7 808:a4dbf9 825:88c9e7 842:94d2eb 859:80bfe2 876:71b6d7 893:ba4884 910:b7488a 927:5c8aa2 944:7bc2e2 961:7cc5e5 978:7dc0dd 995:b24886 1012:712e59 1063:6b5caf 1080:ae97db 1165:4e5371 1216:a7956f 1233:b2a072 1250:a7996a 1267:918263 1284:7f7359 1301:81815f 1318:796d55`
     .split(' ').map(s => { const [y, c] = s.split(':'); return { y: +y, c: '#' + c, seed: Math.sin(y * 12.9898) * 43758.5453 % 1 }; });
@@ -75,13 +75,14 @@
   /* ---------- the player ---------- */
   // Nothing loads from SoundCloud until somebody presses play. Without script the button simply opens the track there.
   const WIDGET = 'https://w.soundcloud.com';
-  const play = document.getElementById('play'), dock = document.getElementById('dock'), clip = document.getElementById('clip');
+  const play = document.getElementById('play'), dock = document.getElementById('dock');
+  const clips = [...document.querySelectorAll('.clip')];
   let box = null;
   const tell = (method, value) => box && box.contentWindow.postMessage(JSON.stringify({ method, value }), WIDGET);
   play.addEventListener('click', e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    clip.pause();
+    for (const c of clips) c.pause();
     if (box) { tell('play'); return; }
     box = document.createElement('iframe');
     box.title = 'SoundCloud player: Screaming in the Void';
@@ -96,7 +97,8 @@
     document.body.classList.remove('docked');
     play.focus({ preventScroll: true });
   });
-  clip.addEventListener('play', () => tell('pause'));
+  // one thing sounds at a time
+  for (const c of clips) c.addEventListener('play', () => { tell('pause'); for (const o of clips) if (o !== c) o.pause(); });
   // While the track plays, the strands hit harder.
   addEventListener('message', e => {
     if (e.origin !== WIDGET || !box || e.source !== box.contentWindow) return;
@@ -105,4 +107,30 @@
     if (m.method === 'play') playing = true;
     if (m.method === 'pause' || m.method === 'finish') playing = false;
   });
+
+  /* ---------- Run ---------- */
+  const fire = document.getElementById('fire'), run = document.getElementById('run-clip'), lyrics = document.getElementById('lyrics');
+  // the fire burns only while it is on screen, and not for people who ask for less motion
+  let burning = true;
+  const burn = () => { if (burning && !still.matches) fire.play().catch(() => {}); else fire.pause(); };
+  new IntersectionObserver(e => { burning = e[0].isIntersecting; burn(); }).observe(fire);
+  still.addEventListener('change', burn);
+
+  document.getElementById('watch').addEventListener('click', () => { run.play().catch(() => {}); });
+
+  // Kicks in run-reel.mp4, measured from the master: [seconds, strength]. The lyrics beside the reel jolt on each one.
+  const KICKS = [[10.466, 16], [10.901, 6], [11.336, 6], [11.773, 6], [12.206, 6], [12.645, 6], [13.08, 6], [13.515, 6], [13.953, 6], [14.389, 6], [14.826, 6], [15.263, 6], [15.699, 6], [16.134, 6], [16.571, 6], [17.008, 6], [17.443, 6], [17.88, 6], [18.317, 6], [18.751, 6], [19.189, 6], [19.626, 6], [20.06, 6], [20.498, 6], [20.932, 6], [21.366, 6], [21.805, 6], [22.239, 6], [22.679, 6], [23.112, 6], [23.548, 6], [23.986, 6], [24.422, 11], [24.859, 6], [25.293, 6], [25.729, 6], [26.167, 6], [26.599, 6], [27.036, 6], [27.475, 6], [27.909, 6], [28.343, 6], [28.775, 6], [29.219, 6]];
+  function jolt() {
+    const t = run.currentTime;
+    let x = 0, y = 0;
+    if (!still.matches) for (const [i, [at, force]] of KICKS.entries()) {
+      const d = t - at;
+      if (d < 0 || d > .35) continue;
+      const a = force * Math.exp(-d * 14);
+      x += a * Math.cos(i * 2.4 + d * 55); y += a * Math.sin(i * 2.4 + d * 62);
+    }
+    lyrics.style.transform = x || y ? `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)` : '';
+    if (!run.paused && !run.ended) requestAnimationFrame(jolt); else lyrics.style.transform = '';
+  }
+  run.addEventListener('play', () => requestAnimationFrame(jolt));
 }
