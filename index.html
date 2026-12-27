@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Entropical</title>
-<meta name="claude:search" content="Landing page for the techno artist Entropical and the track Screaming in the Void: comic-style artwork whose hair dissolves into glowing moving dots, a SoundCloud player, a video reel, and links to the desktop app Underlay Notes and the text game Lakes of Legends.">
+<meta name="claude:search" content="Landing page for the techno artist Entropical with the tracks Run (moving fire, lyrics that jolt on the kicks of its video reel) and Screaming in the Void (comic-style artwork whose hair dissolves into glowing moving dots, a SoundCloud player, a video reel), and links to the desktop app Underlay Notes and the text game Lakes of Legends.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Screaming in the Void by Entropical. Peak time melodic techno at 136 BPM. Play it here, follow on SoundCloud.">
+<meta name="description" content="Run, the new track by Entropical. Peak time melodic techno with an acid bite. Play it here, along with Screaming in the Void.">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://entropical86.github.io/">
-<meta property="og:title" content="Entropical: Screaming in the Void">
-<meta property="og:description" content="Peak time melodic techno at 136 BPM. Some screams never reach anyone. This one comes with bass.">
+<meta property="og:title" content="Entropical: Run">
+<meta property="og:description" content="It don't know you. It don't know me. You better run. Peak time melodic techno with an acid bite.">
 <meta property="og:image" content="https://entropical86.github.io/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
@@ -19,25 +19,48 @@
 <body>
 <header>
   <a class="name" href="#top">Entropical</a>
-  <nav aria-label="On this page"><a href="#reel">Reel</a><a href="#me">About</a><a href="#more">More</a></nav>
+  <nav aria-label="On this page"><a href="#run">Run</a><a href="#void">Screaming</a><a href="#me">About</a><a href="#more">More</a></nav>
 </header>
 
 <main id="top">
-<section id="hero">
-  <img id="face" src="scream.webp" alt="Artwork: a woman in profile, eyes closed and mouth open, with hair in every colour streaming into the dark" width="1080" height="1920">
-  <canvas id="void" aria-hidden="true"></canvas>
+<section id="run">
+  <video id="fire" src="fire.mp4" poster="fire.webp" width="1280" height="720" autoplay muted loop playsinline aria-hidden="true" tabindex="-1"></video>
   <div class="words">
-    <h1>Screaming in the Void</h1>
+    <h1>Run</h1>
+    <div class="under">
+      <p>The new track by Entropical. Peak time melodic techno with an acid bite.</p>
+      <div class="go">
+        <a class="big play" data-track="Run" href="https://soundcloud.com/magnusluminis/entropical-run">Play the track</a>
+        <a class="big line" id="watch" href="#run-reel">Watch the reel</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reel" id="run-reel">
+  <video class="clip" id="run-clip" src="run-reel.mp4" poster="run-reel.jpg" width="720" height="1280" controls playsinline preload="none" aria-label="Reel for Run"></video>
+  <div>
+    <h2 id="lyrics"><span>It don't know you.</span> <span>It don't know me.</span> <span>Stand back.</span> <span>It's trying to breathe.</span></h2>
+    <p>A cold voice, a stepped acid line and very little time. Chin up, man down. You better run.</p>
+    <p>Written and produced by Entropical. Out now on <a href="https://soundcloud.com/magnusluminis/entropical-run">SoundCloud</a>.</p>
+  </div>
+</section>
+
+<section id="void">
+  <img id="face" src="scream.webp" alt="Artwork: a woman in profile, eyes closed and mouth open, with hair in every colour streaming into the dark" width="1080" height="1920" loading="lazy">
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <div class="words">
+    <h2>Screaming in the Void</h2>
     <p>Peak time melodic techno by Entropical. A banger with no mercy, bound to get your body moving.</p>
     <div class="go">
-      <a class="big" id="play" href="https://soundcloud.com/magnusluminis/screaming-in-the-void">Play the track</a>
+      <a class="big play" data-track="Screaming in the Void" href="https://soundcloud.com/magnusluminis/screaming-in-the-void">Play the track</a>
       <a class="big line" href="https://soundcloud.com/magnusluminis">Follow on SoundCloud</a>
     </div>
   </div>
 </section>
 
-<section id="reel">
-  <video id="clip" src="reel.mp4" poster="reel.jpg" width="720" height="1280" controls playsinline preload="none" aria-label="Reel for Screaming in the Void"></video>
+<section class="reel" id="void-reel">
+  <video class="clip" id="void-clip" src="reel.mp4" poster="reel.jpg" width="720" height="1280" controls playsinline preload="none" aria-label="Reel for Screaming in the Void"></video>
   <div>
     <h2>Some screams never reach anyone. This one comes with bass.</h2>
     <p>Three minutes of tension at 136 BPM, building to a heavy final drop before it all fades to black.</p>
