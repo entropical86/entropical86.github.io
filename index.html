@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Entropical</title>
-<meta name="claude:search" content="Landing page for the techno artist Entropical with the tracks Run (moving fire, lyrics that jolt on the kicks of its video reel) and Screaming in the Void (comic-style artwork whose hair dissolves into glowing moving dots, a SoundCloud player, a video reel), and links to the desktop app Underlay Notes and the text game Lakes of Legends.">
+<meta name="claude:search" content="One-screen home page of Entropical (Nicky Van Oostveldt): the text game Lakes of Legends with a moving aurora lake, and the desktop app Underlay Notes with frosted glass notes over a blue lava lamp, side by side, with the techno tracks Run and Screaming in the Void playing in place below.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Run, the new track by Entropical. Peak time melodic techno with an acid bite. Play it here, along with Screaming in the Void.">
+<meta name="description" content="Lakes of Legends, Underlay Notes, and the tracks Run and Screaming in the Void. All made by Entropical.">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://entropical86.github.io/">
@@ -18,83 +18,58 @@
 </head>
 <body>
 <header>
-  <a class="name" href="#top">Entropical</a>
-  <nav aria-label="On this page"><a href="#run">Run</a><a href="#void">Screaming</a><a href="#me">About</a><a href="#more">More</a></nav>
+  <h1>Entropical</h1>
+  <p>I'm Nicky Van Oostveldt, a creator from Leuven, Belgium, passionate about life, nature and basically everything.</p>
 </header>
 
-<main id="top">
-<section id="run">
-  <video id="fire" src="fire.mp4" poster="fire.webp" width="1280" height="720" autoplay muted loop playsinline aria-hidden="true" tabindex="-1"></video>
-  <div class="words">
-    <h1>Run</h1>
-    <div class="under">
-      <p>The new track by Entropical. Peak time melodic techno with an acid bite.</p>
-      <div class="go">
-        <a class="big play" data-track="Run" href="https://soundcloud.com/magnusluminis/entropical-run">Play the track</a>
-        <a class="big line" id="watch" href="#run-reel">Watch the reel</a>
-      </div>
+<main>
+  <a class="card" id="lakes" href="https://entropical86.github.io/lakes-of-legends/">
+    <div class="scene water"><canvas id="lake" aria-hidden="true"></canvas></div>
+    <div class="text">
+      <h2>Lakes of Legends</h2>
+      <p>A text adventure in the spirit of the 1990s MUDs. 1,001 levels, one eternal weapon and a talking dog, free in your browser.</p>
+      <span class="big">Play the game</span>
     </div>
-  </div>
-</section>
-
-<section class="reel" id="run-reel">
-  <video class="clip" id="run-clip" src="run-reel.mp4" poster="run-reel.jpg" width="720" height="1280" controls playsinline preload="none" aria-label="Reel for Run"></video>
-  <div>
-    <h2 id="lyrics"><span>It don't know you.</span> <span>It don't know me.</span> <span>Stand back.</span> <span>It's trying to breathe.</span></h2>
-    <p>A cold voice, a stepped acid line and very little time. Chin up, man down. You better run.</p>
-    <p>Written and produced by Entropical. Out now on <a href="https://soundcloud.com/magnusluminis/entropical-run">SoundCloud</a>.</p>
-  </div>
-</section>
-
-<section id="void">
-  <img id="face" src="scream.webp" alt="Artwork: a woman in profile, eyes closed and mouth open, with hair in every colour streaming into the dark" width="1080" height="1920" loading="lazy">
-  <canvas id="dots" aria-hidden="true"></canvas>
-  <div class="words">
-    <h2>Screaming in the Void</h2>
-    <p>Peak time melodic techno by Entropical. A banger with no mercy, bound to get your body moving.</p>
-    <div class="go">
-      <a class="big play" data-track="Screaming in the Void" href="https://soundcloud.com/magnusluminis/screaming-in-the-void">Play the track</a>
-      <a class="big line" href="https://soundcloud.com/magnusluminis">Follow on SoundCloud</a>
+  </a>
+  <a class="card" id="notes" href="https://entropical86.github.io/underlay-notes/">
+    <div class="scene desk" aria-hidden="true">
+      <canvas id="lava"></canvas>
+      <div class="note n1"><b>Today</b><ul><li>Call dentist</li><li>Water plants</li><li>Walk dog</li></ul></div>
+      <div class="note n2"><b>Thursday 14:30</b><p>Team meeting, bring the figures</p></div>
+      <div class="note n3"><b>Ideas</b><p>Lava lamp wallpaper</p><div class="slider"><span>Transparency</span><i></i></div></div>
+      <div class="window"><div><i></i><i></i><i></i></div></div>
+      <div class="popup"><b>Reminder</b><p>Team meeting, 14:30</p><span>Done</span><span>Snooze</span></div>
     </div>
-  </div>
-</section>
-
-<section class="reel" id="void-reel">
-  <video class="clip" id="void-clip" src="reel.mp4" poster="reel.jpg" width="720" height="1280" controls playsinline preload="none" aria-label="Reel for Screaming in the Void"></video>
-  <div>
-    <h2>Some screams never reach anyone. This one comes with bass.</h2>
-    <p>Three minutes of tension at 136 BPM, building to a heavy final drop before it all fades to black.</p>
-    <p>Written and produced by Entropical. Release date to be announced. Follow to hear it first.</p>
-    <ul>
-      <li><a href="https://soundcloud.com/magnusluminis">SoundCloud</a></li>
-      <li><a href="https://www.instagram.com/nickyvanoostveldt/">Instagram</a></li>
-      <li><a href="https://www.facebook.com/nicky.vanoostveldt/">Facebook</a></li>
-    </ul>
-  </div>
-</section>
-
-<section id="me">
-  <h2>I'm Nicky Van Oostveldt</h2>
-  <div>
-    <p>I'm a creator from Leuven, Belgium, passionate about life, nature and basically everything. Entropical is the name on my music.</p>
-    <p>Want to book me, work together or just say hi? Send me a message on <a href="https://www.instagram.com/nickyvanoostveldt/">Instagram</a> or <a href="https://www.facebook.com/nicky.vanoostveldt/">Facebook</a>.</p>
-  </div>
-</section>
-
-<section id="more">
-  <h2>More from me</h2>
-  <div class="two">
-    <a id="notes" href="https://entropical86.github.io/underlay-notes/"><div><h3>Underlay Notes</h3><p>Free sticky notes for the Windows desktop. They stay on the wallpaper, behind your windows, with reminders and calendar sync.</p><i>Get the notes</i></div></a>
-    <a id="lakes" href="https://entropical86.github.io/lakes-of-legends/">
-      <img class="lake" src="lake.webp" alt="Lakes of Legends" width="1440" height="840" loading="lazy">
-      <div><p>A text adventure in the spirit of the 1990s MUDs. 1,001 levels, one eternal weapon and a talking dog, free in your browser.</p><i>Play the game</i></div>
-    </a>
-  </div>
-</section>
+    <div class="text">
+      <h2>Underlay Notes</h2>
+      <p>Free sticky notes for the Windows desktop. They stay on the wallpaper, behind your windows, with reminders and calendar sync.</p>
+      <span class="big">Get the notes</span>
+    </div>
+  </a>
+  <article class="song" id="run">
+    <img src="fire.webp" alt="" width="120" height="120">
+    <div>
+      <h2>Run</h2>
+      <p>Melodic techno with an acid bite.</p>
+      <div class="go"><a class="play" data-track="Run" href="https://soundcloud.com/magnusluminis/entropical-run">Play</a><button class="watch" type="button" data-src="run-reel.mp4" data-poster="run-reel.jpg" data-track="Run">Reel</button></div>
+    </div>
+  </article>
+  <article class="song" id="void">
+    <img src="scream.webp" alt="" width="120" height="120">
+    <div>
+      <h2>Screaming in the Void</h2>
+      <p>Melodic techno with no mercy.</p>
+      <div class="go"><a class="play" data-track="Screaming in the Void" href="https://soundcloud.com/magnusluminis/screaming-in-the-void">Play</a><button class="watch" type="button" data-src="reel.mp4" data-poster="reel.jpg" data-track="Screaming in the Void">Reel</button></div>
+    </div>
+  </article>
 </main>
 
-<footer><span>Entropical</span><a href="#top">Back to the top</a></footer>
-<aside id="dock" aria-label="SoundCloud player" hidden><button id="shut" aria-label="Close the player">Close</button></aside>
+<footer>
+  <nav aria-label="Find me on"><a href="https://www.instagram.com/nickyvanoostveldt/">Instagram</a><a href="https://www.facebook.com/nicky.vanoostveldt/">Facebook</a><a href="https://soundcloud.com/magnusluminis">SoundCloud</a><button id="motion" type="button" hidden>Pause motion</button></nav>
+</footer>
+
+<dialog id="reel"><video controls playsinline preload="none"></video><button type="button">Close</button></dialog>
+<script src="scenes.js"></script>
 <script src="page.js"></script>
 </body>
 </html>
